@@ -61,8 +61,12 @@ gcc -shared -fPIC -O2 -o "$DEST/lkg-edid-shim.so" "$HERE/lkg-edid-shim.c" -ldl -
 step "Installing launcher and autostart entry"
 mkdir -p "$HOME/.local/bin" "$HOME/.config/autostart" "$HOME/.local/share/applications"
 install -m 755 "$HERE/lkg-bridge" "$HOME/.local/bin/lkg-bridge"
-install -m 644 "$HERE/lkg-bridge.desktop" "$HOME/.config/autostart/lkg-bridge.desktop"
-install -m 644 "$HERE/lkg-bridge.desktop" "$HOME/.local/share/applications/lkg-bridge.desktop"
+# Desktop files can't expand $HOME, so write the absolute launcher path in.
+for d in "$HOME/.config/autostart" "$HOME/.local/share/applications"; do
+    sed "s|@LKG_LAUNCHER@|$HOME/.local/bin/lkg-bridge|" "$HERE/lkg-bridge.desktop" > "$d/lkg-bridge.desktop"
+    chmod 644 "$d/lkg-bridge.desktop"
+done
+systemctl --user reset-failed 'app-lkg\x2dbridge@autostart.service' 2>/dev/null || true
 
 # --- KWin script -------------------------------------------------------------
 step "Installing the KWin fullscreen script (output: $LKG_OUTPUT)"
