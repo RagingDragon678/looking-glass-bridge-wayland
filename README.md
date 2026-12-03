@@ -105,3 +105,10 @@ sudo rm /etc/udev/rules.d/70-looking-glass.rules
 ## License
 
 MIT. See `LICENSE`. Covers only the files in this repository, not Looking Glass Bridge.
+
+## Credits
+
+Developed with help from Claude (Anthropic): reverse-engineering Bridge's display
+detection, writing the shim, KWin script and installer. Tested on real hardware
+(Looking Glass Go, CachyOS / Plasma 6.8). Review the code before running it, as
+with anything you LD_PRELOAD.
