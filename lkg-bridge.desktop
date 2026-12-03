@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Looking Glass Bridge
+Comment=Looking Glass Bridge with Wayland EDID shim
+Exec=sh -c "$HOME/.local/bin/lkg-bridge"
+Icon=video-display
+Categories=Utility;
+X-KDE-autostart-after=panel

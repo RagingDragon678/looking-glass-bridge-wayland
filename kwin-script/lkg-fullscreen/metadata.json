@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Id": "lkg-fullscreen",
+        "Name": "Looking Glass Fullscreen",
+        "Description": "Forces Looking Glass Bridge's unnamed render window to true fullscreen on the Looking Glass display.",
+        "Version": "1.0",
+        "License": "MIT",
+        "EnabledByDefault": true
+    },
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js",
+    "KPackageStructure": "KWin/Script"
+}

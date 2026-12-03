@@ -1,0 +1,5 @@
+# Give the logged-in user access to the Looking Glass Go over USB/HID
+# (Bridge reads device info over HID). Other Looking Glass models may use a
+# different product ID: check `lsusb` and add a matching pair of lines.
+SUBSYSTEM=="usb", ATTRS{idVendor}=="05df", ATTRS{idProduct}=="16c0", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="05df", ATTRS{idProduct}=="16c0", TAG+="uaccess"

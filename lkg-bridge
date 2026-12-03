@@ -1,0 +1,4 @@
+#!/bin/sh
+# Start Looking Glass Bridge with the EDID shim (needed under Wayland/XWayland).
+cd "$HOME/.local/opt/LookingGlassBridge" || exit 1
+LD_PRELOAD="$PWD/lkg-edid-shim.so" exec ./LookingGlassBridge "$@"
